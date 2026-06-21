@@ -25,7 +25,6 @@ An AI-powered legal research assistant that answers questions about Swedish law 
 - **HTML cleaning and truncation**: Retrieved statutes come back as HTML. `cleanHtml()` strips tags, normalises whitespace, and caps at ~8000 characters to stay within context limits while preserving the most important content (typically the opening sections).
 - **AI Elements for the chat UI**: Uses the `ai-elements` component library (Conversation, Message, PromptInput, Sources) built on shadcn/ui, rather than hand-rolling every UI primitives. Tool calls are surfaced inline as badges (search/retrieve), and retrieved statutes appear as collapsible sources.
 - **Search parameter**: Uses `sok` (not `sokdata`) for the Riksdagen search API — `sok` returns relevance-ranked results, while `sokdata` returns unrelated documents.
-- **Tailwind v4 styling**: All layout uses Tailwind utility classes inline in page.tsx. globals.css contains only CSS custom properties (design tokens) and body base styles — no component CSS classes. A key lesson: Tailwind v4 layers utilities below unlayered CSS, so any `*, *::before, *::after { margin: 0; padding: 0 }` reset must be removed (Tailwind v4's own preflight handles this inside `@layer base`).
 
 ## Architecture
 
