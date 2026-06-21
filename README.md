@@ -42,3 +42,13 @@ src/
 │   └── ui/                    # shadcn/ui primitives (button, collapsible, etc.)
 └── lib/utils.ts               # cn() helper
 ```
+
+## Time = 4hrs
+
+## What I learned
+
+- **Vercel AI SDK `streamText` + tool calling**: The `streamText` API with typed tool definitions (using Zod schemas for `inputSchema`) and `stopWhen: stepCountIs(5)` enables multi-step agentic loops — the model chains search → retrieve → answer in a single request. The `onStepFinish` callback is useful for logging each tool invocation server-side. Returning `result.toUIMessageStreamResponse()` streams everything (text, tool calls, tool results) as `UIMessage` parts that `useChat` on the client can render incrementally.
+- **`useChat` and `UIMessage.parts`**: The client receives messages as `UIMessage` objects where each message has a `parts` array. Parts can be `text`, or tool invocations like `searchLegalDocuments-input-streaming`, `searchLegalDocuments-output-available`, etc. Rendering tool state from these parts (pending badge → completed badge) was trickier than expected — the `type` string includes both the tool name and a lifecycle suffix you have to parse.
+- **AI Elements component library**: Installed via `npx ai-elements@latest add <component>`. Provides Conversation, Message, PromptInput, Sources — built on top of shadcn/ui and Base UI. Some type mismatches with Base UI event handlers required `as never` casts. The PromptInput handles file attachments, combobox suggestions, and submit/stop states out of the box.
+
+
